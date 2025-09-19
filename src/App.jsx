@@ -1,14 +1,21 @@
-import './App.css'
-import Pages from "@/pages/index.jsx"
-import { Toaster } from "@/components/ui/toaster"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "@/pages/Home";
+import Admin from "@/pages/Admin";
+import Export from "@/pages/Export"; // Importiere die Export-Seite
+import Layout from "@/layout";
 
 function App() {
   return (
-    <>
-      <Pages />
-      <Toaster />
-    </>
-  )
+    <BrowserRouter>
+      <Layout>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/export" element={<Export />} /> {/* Füge die Route für die Export-Seite hinzu */}
+        </Routes>
+      </Layout>
+    </BrowserRouter>
+  );
 }
 
-export default App 
+export default App;
